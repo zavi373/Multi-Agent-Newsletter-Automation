@@ -2,11 +2,11 @@
 Build a 3‑agent workflow in n8n that researches, drafts, and formats a newsletter, then creates a Gmail draft for human review.
 This workflow in n8n automates the creation of an athletics registration form and subsequent newsletter draft. Here's a breakdown of its making process:
 
-1. Initial Setup and Trigger:
+**1. Initial Setup and Trigger:**
 
 Start Node (Schedule Trigger): The workflow begins with a "Schedule Trigger" node. This is the entry point, defining when the automation should run (e.g., daily, weekly, or at a specific time). You would configure this node to your desired frequency.
 
-2. Data Collection/Preparation (Replacing "Search" with "Fetch Google Form"):
+**2. Data Collection/Preparation (Replacing "Search" with "Fetch Google Form"):**
 
 Search Node (Initial Query): The original workflow uses a "Search" node. For creating an athletics registration form, this would be replaced.
 
@@ -16,7 +16,7 @@ Google Gemini Chat Model: This model is connected to the "Fetch Google Form" nod
 
 Structured Output Parser: This node takes the output from the Google Gemini Chat Model and parses it into a structured format (e.g., JSON) that can be easily used by subsequent nodes. This ensures the form data is consistent and usable.
 
-3. Planning and Section Writing (Remaining similar but context-aware):
+**3. Planning and Section Writing (Remaining similar but context-aware):**
 
 Planning Agent: This node, likely powered by a "Google Gemini Chat Model," would take the information about the sports registration form and plan the content for a potential newsletter or communication related to it. It might consider sections like "Welcome," "Key Details," "Important Dates," etc.
 
@@ -38,7 +38,7 @@ Tool: The "Tool" could be a function to write a specific section based on input.
 
 Output Parser: Parses the written section into a structured format.
 
-4. Aggregation and Editing:
+**4. Aggregation and Editing:**
 
 Aggregate: This node collects all the individually written sections from the "Section Writer Agent" and combines them into a single coherent document.
 
@@ -49,16 +49,7 @@ Chat Memory: Retains context for editing.
 Tool: The "Tool" here would be for editing and refining the draft.
 
 Output Parser: Parses the edited content.
-
-5. Final Output:
-
-Create a Draft (Gmail Integration): This node takes the final, edited content from the "Editor Agent" and uses it to create a draft email in Gmail.
-
-Gmail Integration: This would require setting up a Gmail credential in n8n.
-
-Draft Content: The content from the "editor agent" would be mapped to the body of the email draft. You would also configure the subject line and recipients (though for a draft, recipients might be left blank initially).
-
-Making Process Summary:
+**Making Process Summary:****
 
 Define the Goal: Automate the creation of an athletics registration form and a related communication.
 
